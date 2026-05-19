@@ -178,22 +178,22 @@ DOCUMENTO:
         if self.vectorstore is None:
             return "No hay fuentes documentales indexadas para consultar.", []
             
-        # Buscar el mejor contexto semántico
-        retriever = self.vectorstore.as_retriever(search_kwargs={"k": 20})
+        # Buscar el mejor contexto semántico (Aumentado para máxima cobertura)
+        retriever = self.vectorstore.as_retriever(search_kwargs={"k": 100})
         dense_docs = retriever.invoke(pregunta)
         
         # Buscar contexto léxico (BM25)
         sparse_docs = []
         if getattr(self, "bm25_index", None) is not None and getattr(self, "bm25_docs", []):
             tokenized_query = tokenize(pregunta)
-            sparse_docs = self.bm25_index.get_top_n(tokenized_query, self.bm25_docs, n=20)
+            sparse_docs = self.bm25_index.get_top_n(tokenized_query, self.bm25_docs, n=100)
             
         # Fusión RRF Híbrida
         if sparse_docs:
             print(f"[*] Aplicando RRF: {len(dense_docs)} dense docs vs {len(sparse_docs)} sparse docs")
-            docs = reciprocal_rank_fusion(dense_docs, sparse_docs, k=60)[:20]
+            docs = reciprocal_rank_fusion(dense_docs, sparse_docs, k=60)[:150]
         else:
-            docs = dense_docs
+            docs = dense_docs[:150]
             
         context_text = ""
         for doc in docs:
