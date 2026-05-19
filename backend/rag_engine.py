@@ -1,10 +1,31 @@
 import os
 import json
+import pickle
 from langchain_community.vectorstores import FAISS
 from langchain_google_vertexai import ChatVertexAI
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_core.prompts import PromptTemplate
 from langchain_core.documents import Document
+from rank_bm25 import BM25Okapi
+
+def tokenize(text):
+    import re
+    return re.findall(r'\w+', text.lower())
+
+def reciprocal_rank_fusion(dense_docs, sparse_docs, k=60):
+    doc_map = {}
+    for rank, doc in enumerate(dense_docs, start=1):
+        key = hash(doc.page_content + str(doc.metadata.get('source', '')))
+        if key not in doc_map:
+            doc_map[key] = {"doc": doc, "score": 0.0}
+        doc_map[key]["score"] += 1.0 / (k + rank)
+    for rank, doc in enumerate(sparse_docs, start=1):
+        key = hash(doc.page_content + str(doc.metadata.get('source', '')))
+        if key not in doc_map:
+            doc_map[key] = {"doc": doc, "score": 0.0}
+        doc_map[key]["score"] += 1.0 / (k + rank)
+    sorted_docs = sorted(doc_map.values(), key=lambda x: x["score"], reverse=True)
+    return [item["doc"] for item in sorted_docs]
 
 # --- Eliminado: Parche obsoleto de Pickle/Pydantic ---
 import faiss
@@ -62,9 +83,23 @@ class RAGEngine:
                 docstore=docstore,
                 index_to_docstore_id=mapping
             )
+            
+            # 5. Cargar BM25
+            bm25_path = os.path.join(self.vectorstore_path, "index_sparse.pkl")
+            if os.path.exists(bm25_path):
+                print("[*] Cargando BM25 Sparse Index...")
+                with open(bm25_path, "rb") as f:
+                    self.bm25_index = pickle.load(f)
+                self.bm25_docs = list(docs_dict.values())
+            else:
+                self.bm25_index = None
+                self.bm25_docs = []
+
             print("[*] RAG Engine inicializado correctamente!")
         else:
             self.vectorstore = None
+            self.bm25_index = None
+            self.bm25_docs = []
 
     def _descargar_faiss_desde_gcs(self):
         try:
@@ -74,7 +109,7 @@ class RAGEngine:
             bucket = client.bucket(bucket_name)
             os.makedirs(self.vectorstore_path, exist_ok=True)
             
-            for f in ["index.faiss", "docstore.json", "index_to_docstore_id.json"]:
+            for f in ["index.faiss", "docstore.json", "index_to_docstore_id.json", "index_sparse.pkl"]:
                 blob = bucket.blob(f"faiss_db/{f}")
                 local_path = os.path.join(self.vectorstore_path, f)
                 if blob.exists():
@@ -85,20 +120,36 @@ class RAGEngine:
             print(f"[!] Error descargando FAISS DB: {e}")
 
     def indexar_documentos(self, documentos: list[Document]):
-        """Indexa una lista de documentos Langchain en FAISS usando Vertex AI Embeddings."""
+        """Indexa una lista de documentos Langchain en FAISS usando Vertex AI Embeddings y también construye el índice BM25."""
         if not documentos:
             return
             
-        print(f"[*] Indexando {len(documentos)} fragmentos con Vertex AI...")
+        print(f"[*] Indexando {len(documentos)} fragmentos con Vertex AI y BM25...")
         if self.vectorstore is None:
             self.vectorstore = FAISS.from_documents(documentos, self.embeddings)
+            print("[*] Generando Índice Sparse (BM25)...")
+            tokenized_corpus = [tokenize(doc.page_content) for doc in documentos]
+            self.bm25_index = BM25Okapi(tokenized_corpus)
+            self.bm25_docs = list(documentos)
         else:
             self.vectorstore.add_documents(documentos)
+            print("[*] Actualizando Índice Sparse (BM25)...")
+            if not hasattr(self, "bm25_docs") or self.bm25_docs is None:
+                self.bm25_docs = []
+            self.bm25_docs.extend(documentos)
+            tokenized_corpus = [tokenize(doc.page_content) for doc in self.bm25_docs]
+            self.bm25_index = BM25Okapi(tokenized_corpus)
             
         # Guardar localmente (ej. en el montaje FUSE de Cloud Storage)
         os.makedirs(self.vectorstore_path, exist_ok=True)
         self.vectorstore.save_local(self.vectorstore_path)
-        print("[*] Base de datos vectorial actualizada exitosamente.")
+        
+        # Guardar BM25
+        if self.bm25_index is not None:
+            with open(os.path.join(self.vectorstore_path, "index_sparse.pkl"), "wb") as f:
+                pickle.dump(self.bm25_index, f)
+            
+        print("[*] Base de datos vectorial y léxica actualizada exitosamente.")
 
     def extraer_preguntas_men(self, texto_pdf: str) -> list[dict]:
         """Extrae la lista de preguntas del oficio usando Gemini."""
@@ -127,10 +178,23 @@ DOCUMENTO:
         if self.vectorstore is None:
             return "No hay fuentes documentales indexadas para consultar.", []
             
-        # Buscar el mejor contexto
+        # Buscar el mejor contexto semántico
         retriever = self.vectorstore.as_retriever(search_kwargs={"k": 20})
-        docs = retriever.invoke(pregunta)
+        dense_docs = retriever.invoke(pregunta)
         
+        # Buscar contexto léxico (BM25)
+        sparse_docs = []
+        if getattr(self, "bm25_index", None) is not None and getattr(self, "bm25_docs", []):
+            tokenized_query = tokenize(pregunta)
+            sparse_docs = self.bm25_index.get_top_n(tokenized_query, self.bm25_docs, n=20)
+            
+        # Fusión RRF Híbrida
+        if sparse_docs:
+            print(f"[*] Aplicando RRF: {len(dense_docs)} dense docs vs {len(sparse_docs)} sparse docs")
+            docs = reciprocal_rank_fusion(dense_docs, sparse_docs, k=60)[:20]
+        else:
+            docs = dense_docs
+            
         context_text = ""
         for doc in docs:
             fuente = doc.metadata.get('source', 'Desconocido')
