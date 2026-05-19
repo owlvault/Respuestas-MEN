@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuestas MEN | RAG Platform</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-background"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Respuestas MEN</h1>
+                <p class="subtitle">Plataforma Serverless de Generación RAG (GCP)</p>
+            </div>
+            <div class="service-account-badge">
+                <span class="badge-label">Cuenta de Servicio GCP:</span>
+                <span class="badge-email">resp-men@respuestas-men.iam.gserviceaccount.com</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Sección 1: Configuración de Carpeta Drive -->
+            <section class="card glass-card" id="config-section">
+                <h2>1. Configuración de Google Drive</h2>
+                <p class="instruction">Por favor, asegúrate de compartir la carpeta principal que contiene "Fuentes", "Respuestas" y "Pregunta" con la Cuenta de Servicio indicada arriba, con permisos de Editor.</p>
+                <div class="input-group">
+                    <label for="folder-id">ID de la Carpeta de Google Drive</label>
+                    <div class="input-with-button">
+                        <input type="text" id="folder-id" placeholder="Ej: 1A2b3C4d5E6f7G8h9I0j...">
+                        <button id="btn-sync" class="btn btn-primary">
+                            <span class="btn-text">Sincronizar Fuentes e Indexar</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+                <div id="sync-status" class="status-msg hidden"></div>
+            </section>
+
+            <!-- Sección de Telemetría (Progreso) -->
+            <section class="card glass-card disabled" id="progress-section" style="margin-top:-15px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2 style="font-size:16px; margin:0;"><span style="color:var(--primary);">●</span> Monitor de Indexación RAG</h2>
+                    <span id="live-status-text" style="font-size:13px; color:var(--text-muted);">Inactivo</span>
+                </div>
+                <div style="display:flex; gap:15px; margin-top:20px;">
+                    <div style="background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; flex:1; text-align:center;">
+                        <h3 id="docs-count" style="margin:0; font-size:24px; color:var(--success);">0</h3>
+                        <p style="margin:5px 0 0 0; font-size:11px; color:var(--text-muted); text-transform:uppercase;">Documentos Indexados</p>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; flex:1; text-align:center;">
+                        <h3 id="pst-det-count" style="margin:0; font-size:24px; color:#f59e0b;">0</h3>
+                        <p style="margin:5px 0 0 0; font-size:11px; color:var(--text-muted); text-transform:uppercase;">PST Detectados</p>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; flex:1; text-align:center;">
+                        <h3 id="pst-ext-count" style="margin:0; font-size:24px; color:#8b5cf6;">0</h3>
+                        <p style="margin:5px 0 0 0; font-size:11px; color:var(--text-muted); text-transform:uppercase;">Mails Extraídos</p>
+                    </div>
+                </div>
+                <div id="gen-status-text" style="margin-top:15px; font-size:13px; color:var(--primary); font-style:italic;"></div>
+            </section>
+
+            <!-- Sección 2: Listado de Requerimientos -->
+            <section class="card glass-card" id="questions-section">
+                <div class="section-header">
+                    <h2>2. Requerimientos Detectados</h2>
+                    <button id="btn-load-questions" class="btn btn-secondary">Cargar Preguntas del PDF</button>
+                </div>
+                
+                <div id="questions-loader" class="loader-container hidden">
+                    <div class="spinner"></div>
+                    <p>Analizando requerimiento con Gemini...</p>
+                </div>
+
+                <div id="questions-list" class="questions-list">
+                    <!-- Los requerimientos se inyectarán aquí -->
+                </div>
+            </section>
+            <!-- Sección 3: Búsqueda Temática -->
+            <section class="card glass-card" id="search-section">
+                <div class="section-header">
+                    <h2>3. Búsqueda de Documentos por Tema</h2>
+                </div>
+                <p class="instruction">Busca fragmentos de documentos en la base de datos RAG introduciendo un tema, palabras clave o una pregunta.</p>
+                <div class="input-group">
+                    <div class="input-with-button">
+                        <input type="text" id="search-query" placeholder="Ej: Contratación de servicios ADA S.A.S.">
+                        <button id="btn-search" class="btn btn-primary">
+                            <span class="btn-text">Buscar en RAG</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+                <div id="search-status" class="status-msg hidden"></div>
+                
+                <div id="search-results-list" class="questions-list">
+                    <!-- Los resultados de la búsqueda se inyectarán aquí -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

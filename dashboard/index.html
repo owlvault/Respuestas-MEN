@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuestas MEN | Monitor de Indexación</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top right, #1e293b, transparent 40%),
+                              radial-gradient(circle at bottom left, #0f172a, transparent 40%);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-badge.procesando { background: rgba(59, 130, 246, 0.2); color: var(--accent); }
+        .status-badge.extrayendo_pst { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .status-badge.completado { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        /* Progress Sections */
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .progress-stats {
+            font-size: 18px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Bars */
+        .bar-bg {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.4s ease-out;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .bar-fill.success {
+            background: var(--success);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+
+        .bar-fill.warning {
+            background: var(--warning);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+
+        .current-file {
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* PST Specific Section */
+        #pst-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>
+            Respuestas MEN <span id="status-badge" class="status-badge">Esperando...</span>
+        </h1>
+        <div class="subtitle">Monitor de Extracción en la Nube (GCP)</div>
+
+        <!-- Avance General -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <div class="progress-title">Progreso Global</div>
+                <div class="progress-stats" id="global-pct">0%</div>
+            </div>
+            <div class="bar-bg">
+                <div class="bar-fill" id="global-bar"></div>
+            </div>
+        </div>
+
+        <!-- Archivos Indexados -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <div class="progress-title">Archivos Indexados (Drive)</div>
+                <div class="progress-stats" id="files-stats">0 / 0</div>
+            </div>
+            <div class="bar-bg">
+                <div class="bar-fill" id="files-bar"></div>
+            </div>
+            <div class="current-file" id="current-file-name">Iniciando conexión con Google Drive...</div>
+        </div>
+
+        <!-- PST Extracción Especial -->
+        <div id="pst-section" class="progress-section">
+            <div class="progress-header">
+                <div class="progress-title" style="color: var(--warning);">⚡ Extrayendo Mails del PST</div>
+                <div class="progress-stats" id="pst-stats">0 / 0 correos</div>
+            </div>
+            <div class="bar-bg">
+                <div class="bar-fill warning" id="pst-bar"></div>
+            </div>
+        </div>
+
+        <!-- Estadísticas Globales Acumuladas -->
+        <div class="progress-section" style="background: rgba(59, 130, 246, 0.05); padding: 15px; border-radius: 12px; margin-top: 20px;">
+            <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                <div style="color: var(--text-muted);">PSTs Procesados en total:</div>
+                <div style="font-weight: bold;" id="total-psts-processed">0</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 5px;">
+                <div style="color: var(--text-muted);">Correos extraídos en total:</div>
+                <div style="font-weight: bold;" id="total-emails-global">0</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // INSTRUCCIÓN PARA EL USUARIO:
+        // Debes reemplazar esta configuración con las llaves de tu proyecto Firebase/GCP.
+        const firebaseConfig = {
+            apiKey: "AIzaSyDxreeKErpLJG5l19g54lumQQynXXWGvhg",
+            authDomain: "respuestas-men.firebaseapp.com",
+            projectId: "respuestas-men",
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Referencia al documento que nuestro script actualiza
+        const docRef = doc(db, "system_status", "indexer_progress");
+
+        // Escuchar cambios en tiempo real (WebSockets)
+        onSnapshot(docRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                
+                // Actualizar Status Badge
+                const badge = document.getElementById('status-badge');
+                badge.textContent = data.status.replace("_", " ");
+                badge.className = `status-badge ${data.status}`;
+
+                // Global Percent
+                document.getElementById('global-pct').textContent = `${data.global_progress_percent}%`;
+                document.getElementById('global-bar').style.width = `${data.global_progress_percent}%`;
+                if(data.global_progress_percent === 100) document.getElementById('global-bar').classList.add('success');
+
+                // Files Processed
+                document.getElementById('files-stats').textContent = `${data.processed_files} / ${data.total_files}`;
+                const filePct = data.total_files > 0 ? (data.processed_files / data.total_files) * 100 : 0;
+                document.getElementById('files-bar').style.width = `${filePct}%`;
+                
+                document.getElementById('current-file-name').textContent = data.current_file ? `Procesando: ${data.current_file}` : "Escaneando...";
+
+                // PST Extraction UI
+                const pstSection = document.getElementById('pst-section');
+                if (data.is_extracting_pst) {
+                    pstSection.style.display = 'block';
+                    document.getElementById('pst-stats').textContent = `${data.processed_emails} / ${data.total_emails_in_pst} correos`;
+                    
+                    const pstPct = data.total_emails_in_pst > 0 ? (data.processed_emails / data.total_emails_in_pst) * 100 : 0;
+                    document.getElementById('pst-bar').style.width = `${pstPct}%`;
+                } else {
+                    pstSection.style.display = 'none';
+                }
+                
+                // Global PST & Email stats
+                document.getElementById('total-psts-processed').textContent = data.total_psts_processed || 0;
+                document.getElementById('total-emails-global').textContent = data.total_emails_extracted_global || 0;
+            }
+        }, (error) => {
+            console.error("Error conectando a Firestore:", error);
+            document.getElementById('status-badge').textContent = "Desconectado";
+        });
+    </script>
+</body>
+</html>

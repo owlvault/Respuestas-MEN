@@ -1,0 +1,31 @@
+# ── Dependencias del Cloud Run Job: motor-extraccion-nube ──
+# NOTA: pywin32 y chromadb eliminados (Linux/GCP, no Windows)
+# El modelo de embeddings DEBE ser idéntico al de backend/requirements.txt
+
+# LangChain core
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-text-splitters>=0.2.0
+
+# Vertex AI — embeddings text-embedding-004 (mismo que backend/rag_engine.py)
+langchain-google-vertexai>=1.0.5
+google-cloud-aiplatform>=1.54.0
+
+# Google Cloud
+google-api-python-client>=2.131.0
+google-auth>=2.29.0
+google-auth-httplib2>=0.2.0
+google-cloud-storage>=2.16.0
+google-cloud-firestore>=2.16.0
+
+# Loaders de documentos
+pymupdf>=1.24.0
+docx2txt>=0.8
+python-docx>=1.1.0
+
+# Índice vectorial FAISS (CPU, sin GPU)
+faiss-cpu>=1.8.0
+
+# Utilidades
+python-dotenv>=1.0.0

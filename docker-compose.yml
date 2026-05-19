@@ -1,0 +1,21 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: respuestas_men_backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # En local, le indicamos a Vertex AI y Drive API dónde están las credenciales
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/key.json
+      # Simulación de la ruta donde Cloud Storage FUSE estaría montado en GCP
+      - GCS_MOUNT_DIR=/app/gcs_fuse
+    volumes:
+      # IMPORTANTE: Asegúrate de que el archivo resp-men-key.json exista en esta carpeta raíz.
+      - ./resp-men-key.json:/app/credentials/key.json:ro
+      # Mapeo en vivo del código para no tener que reconstruir la imagen en cada cambio
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+      # Montamos la carpeta local faiss_db directamente para usar el RAG descargado de GCP
+      - ./faiss_db:/app/gcs_fuse/faiss_db

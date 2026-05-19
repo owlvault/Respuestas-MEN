@@ -1,0 +1,685 @@
+=== DOCUMENTO DE AFINAMIENTO PARA LLM ===
+REQUERIMIENTO ID: REQ-1
+PREGUNTA ORIGINAL: Consolidado de las actuaciones de seguimiento, requerimientos realizados y medidas adoptadas.
+
+INSTRUCCIONES SUGERIDAS PARA EL LLM:
+Actúa como un experto legal gubernamental. Utiliza el siguiente contexto recuperado de nuestras bases de datos para responder a la pregunta original. Debes ser formal, claro y citar siempre la fuente entre corchetes, ej: [NombreFuente.pdf] o [nombre_correo.eml].
+
+--- INICIO DEL CONTEXTO RECUPERADO ---
+
+FUENTE 1: 2025-EE-081085-Correspondencia de salida múltiples firmantes-14043582.pdf
+CONTENIDO:
+Cordialmente,
+@FirmaDigitalTMS@
+Folios:
+2
+Anexos:
+1
+Nombre anexos: 13 Informe mensual de interventoría No. 13 v2.pdf
+Copia interna:
+LUIS MAURICIO BECERRA FARIETA - Profesional Especializado
+JHORMAN JHAIR GUTIERREZ VALDERRAMA - Jefe
+Copia externa:
+CB
+Ingenieros
+-
+MIGUEL
+ANGEL
+SALGADO
+PACHECO
+-
+Gerente
+de
+Proyectos
+-
+miguel.salgado@cbingenieros.com,lorena.castaneda@cbingenieros.com
+LUIS MAURICIO BECERRA FARIETA
+Profesional Especializado
+Subdirección de Referentes y Evaluación
+de la Calidad Educativa
+JHORMAN JHAIR GUTIERREZ
+VALDERRAMA
+Jefe
+Oficina de Innovación Educativa con Uso
+de TIC
+CAMILO ERNESTO CARVAJALINO MARTA 
+Jefe de Oficina
+Oficina de Tecnología y Sistemas de
+Información
+Elaboró
+Revisó
+Aprobó
+Firmado digitalmente por:
+MINISTERIO DE EDUCACIÓN NACIONAL
+Para validar autenticidad de este
+documento escanee el código QR
+28/03/2025 ϰ:3ϳ:38 p. m.
+----------------------------------------
+
+FUENTE 2: 2025-EE-177371-Correspondencia de salida múltiples firmantes-14505390.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-177371
+2025-06-19 10:06:37 a. m.
+Página 3 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+----------------------------------------
+
+FUENTE 3: 3233b3c0-5988-4aff-8713-f7f000bd2c3e.pdf
+CONTENIDO:
+INTERVENTORÍA 
+TÉCNICA, 
+ADMINISTRATIVA, 
+FINANCIERA, 
+CONTABLE, 
+SOCIAL, AMBIENTAL Y JURÍDICO PARA LOS SIGUIENTES PROYECTOS: 
+“DOTACIÓN 
+DE 
+COMPUTADORES 
+Y 
+FORMACIÓN 
+DE 
+DOCENTES 
+EN 
+HERRAMIENTAS TIC PARA LA INNOVACIÓN EDUCATIVA EN EL MUNICIPIO DE 
+PRADERA, VALLE DEL CAUCA PRADERA”. 
+INFORME DE INTERVENTORÍA FINAL 
+                             
+ 
+ 
+El Valor del Contrato se establece como suma global, es decir, comprende la ejecución de 
+todas las obligaciones a cargo del Contratista en virtud de este Contrato y de acuerdo con 
+los términos y condiciones en él incluidos; y como suma fija, es decir, sin lugar a 
+modificación alguna sin previo acuerdo de las Partes. 
+ 
+El valor total del contrato se corresponde con la oferta económica presentada por COLSOF 
+S.A.S. para cada proyecto de la siguiente manera y como se especifica en el Anexo de 
+cantidades y precios unitarios del presente contrato:
+----------------------------------------
+
+FUENTE 4: 2025-EE-099892-Correspondencia de salida múltiples firmantes-14179846.pdf
+CONTENIDO:
+Sistemas de Información, por tener mayor participación en el proyecto.
+Cordialmente,
+@FirmaDigitalTMS@
+Folios:
+2
+Anexos:
+1
+Nombre anexos: SCAI-P165-00099-2025RadInfoInter16 ENERO2025ajust 08_04_2025.pdf
+Copia interna:
+LUIS MAURICIO BECERRA FARIETA - Profesional Especializado
+JHORMAN JHAIR GUTIERREZ VALDERRAMA - Jefe
+Copia externa:
+Mineros
+Aluvial
+S.A.S
+BIC
+-
+Oscar
+Johnny
+Orozco
+Martinez
+-
+Gerente
+de
+Proyectos
+-
+oscar.orozco@mineros.com.co,felixavilez@sinfronteras.edu.co
+LUIS MAURICIO BECERRA FARIETA
+Profesional Especializado
+Subdirección de Referentes y Evaluación
+de la Calidad Educativa
+CAMILO ERNESTO CARVAJALINO
+MARTA 
+Jefe de Oficina
+Oficina de Tecnología y Sistemas de
+Información
+Elaboró
+Revisó
+Aprobó
+Elaboró:
+JAIME ALBERTO PATIÑO AMAYA
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+Revisó:
+CRISTIAN MICHEL MENDEZ DEVIA
+Contratista
+Oficina de Innovación Educativa con Uso
+de TIC
+LUIS MAURICIO BECERRA FARIETA
+Profesional Especializado
+----------------------------------------
+
+FUENTE 5: 2025-EE-096794-Correspondencia de salida múltiples firmantes-14145235.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-096794
+2025-04-11 03:42:55 p. m.
+Página 3 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+Profesional Especializado
+Subdirección de Referentes y Evaluación
+de la Calidad Educativa
+JAIME ALBERTO PATIÑO AMAYA
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+José Luis Obando Martinez
+Profesional Especializado
+Oficina de Infraestructura Educativa
+OLGA LUCÍA ZARATE MANTILLA
+Subdirector Técnico
+Subdirección de Referentes y Evaluación
+de la Calidad Educativa
+----------------------------------------
+
+FUENTE 6: 2025-EE-124113-Correspondencia de salida múltiples firmantes-14241775.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-124113
+2025-05-07 02:50:08 p. m.
+Página 3 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+----------------------------------------
+
+FUENTE 7: 2025-EE-096798-Correspondencia de salida múltiples firmantes-14138757.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-096798
+2025-04-11 03:47:47 p. m.
+Página 3 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+CELSIA
+SA
+-
+Luz
+Maria
+Gallo
+Alvarez
+-
+Líder
+Obras
+por
+Impuestos
+Educación
+-
+lgallo@celsia.com,afcardonaa@celsia.com
+FIDUPREVISORA
+S.A.S
+-
+Alfonso
+Murgas
+Calle
+-
+Coordinador
+Obras
+por
+Impuestos
+-
+t_amurgas@fiduprevisora.com.co
+Elaboró
+Revisó
+Aprobó
+Elaboró:
+JOHANNA ELIZABETH MORENO
+CARDENAS
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+Revisó:
+CRISTIAN MICHEL MENDEZ DEVIA
+Contratista
+Oficina de Innovación Educativa con Uso
+de TIC
+MARÍA ISABEL ORTEGA BENAVIDES
+Contratista
+Oficina de Infraestructura Educativa
+CINDY CAROLINA RODRÍGUEZ CAICEDO
+Contratista
+Oficina de Infraestructura Educativa
+JAIME ALBERTO PATIÑO AMAYA
+Contratista
+Oficina de Tecnología y Sistemas de
+----------------------------------------
+
+FUENTE 8: 2025-EE-096794-Correspondencia de salida múltiples firmantes-14145235.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-096794
+2025-04-11 03:42:55 p. m.
+Página 1 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+Radicación relacionada: 2025-ER-0159330
+@FirmaDigitalTMSQR@
+Bogotá, D.C., 11 de abril de 2025
+Señora
+KATHERINE ROBAYO
+Director de Interventoría
+ARG CONSULTORES & SERVICIOS
+krobayo@arg.net.co,profesional.administrativo@arg.net.co,jramirez@arg.net.c
+o
+Asunto:
+Aprobación Informe Final del Contrato No. 3-1-113878-003-2023
+Interventoría proyecto de obras por impuestos municipios de
+Cáceres, Caucasia y Tarazá de la subregión del Bajo Cauca -
+Antioquia.
+Respetada Señora Robayo:
+En atención a su comunicado con radicado No. 2025‐ER‐0159330 del día 02 de
+abril de 2025, mediante el cual remite el Informe Final del contrato de
+----------------------------------------
+
+FUENTE 9: b70c163b-d9d6-42fa-a617-4f81de4ea4d8.pdf
+CONTENIDO:
+SPI, por lo cual no se ha requerido aplicar esta obligación. 
+Entrega producto Si___ No__X__ 
+Ubicación: N/A 
+ 
+ 
+Nº 
+IV. COMPROMISOS DE LA ENTIDAD 
+TERRITORIAL BENEFICIADA: 
+Estado de avance de la obligación 
+1 
+Comunicar a cada uno de las Instituciones 
+Educativas beneficiadas sobre la suscripción del 
+Convenio. 
+% de Avance: 100% 
+Descripción del avance: 
+Por parte del contribuyente se gestionó, convocó y desarrolló 
+el 19 de septiembre de 2024 en las instalaciones del municipio 
+de Guayabal de Síquima el espacio informativo, con la 
+participación de un representante del Ministerio de Educación 
+Nacional, alcalde municipal, los directivos y docentes de las 
+sedes educativas beneficiadas y representantes de la 
+Comunidad. 
+Entrega producto Si_X__ No____ 
+Ubicación: 
+ 
+Se da cumplimiento en el Informe 1, en la siguiente carpeta:
+----------------------------------------
+
+FUENTE 10: 2025-IE-015995-Comunicación interna - Memorando masivo - inicial-14384702.pdf
+CONTENIDO:
+Radicado No.
+2025-IE-015995
+2025-05-23 04:36:44 p. m.
+Página 3 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+Contacto y seguimiento
+Para cualquier duda o inconveniente, comuníquese con la mesa de Ayuda de
+Tecnología vía correo mesadeayuda@tecnologia.mineducacion.gov.co o
+Intranet, indicando “Actualización a Windows 11” en el asunto.
+Agradecemos su colaboración y comprensión en este proceso de modernización
+tecnológica, que fortalecerá nuestra seguridad informática y optimizará nuestras
+labores diarias.
+Cordialmente,
+@FirmaDigitalTMS@
+CAMILO ERNESTO CARVAJALINO MARTA 
+Jefe de Oficina
+Oficina de Tecnología y Sistemas de Información
+Folios:
+3
+Anexos:
+Nombre anexos:
+Elaboró
+Revisó
+Aprobó
+Elaboró:
+KEVIN LEONARDO ARDILA DE DIOS
+Profesional Universitario
+Oficina de Tecnología y Sistemas de
+----------------------------------------
+
+FUENTE 11: 2025-EE-100579-Correspondencia de salida múltiples firmantes-14177911.pdf
+CONTENIDO:
+CONTABLE, SOCIAL, AMBIENTAL Y JURÍDICA PARA EL PROYECTO DOTACIÓN
+TECNOLÓGICA
+PARA
+LAS
+INSTITUCIONES
+Y
+SEDES
+EDUCATIVAS
+DEL
+MUNICIPIO DE PAZ DE ARIPORO BPIN 20200214000093”., se revisó y estudió
+por el grupo de apoyo a la supervisión de la Subdirección de Referentes y
+Evaluación de la Calidad Educativa y la Oficina de Tecnología y Sistemas de
+Información,
+el
+informe
+y
+los
+documentos
+soporte
+de
+las
+actividades
+relacionadas para el periodo comprendido entre el primero (1) al dieciocho (18)
+de febrero de 2025, sin encontrar observaciones adicionales, cuyos anexos se
+encuentran en el repositorio bajo el siguiente enlace:
+----------------------------------------
+
+FUENTE 12: 3233b3c0-5988-4aff-8713-f7f000bd2c3e.pdf
+CONTENIDO:
+educativas urbanas y rurales de chigorodó, carepa y san pedro de 
+urabá, en antioquia (bpin 20220214000080). 
+En este documento se ajustó el plazo del contrato a siete (7) meses y once 
+(11) días contados a partir del acta de inicio, manteniendo la vigencia hasta 
+el 20 de marzo de 2025 y hasta su liquidación.  
+Otrosí no. 3: suscrito el 19 de febrero de 2025 el cual modifica la cláusula 
+séptima – pólizas y garantías, inciso 7.1.2, estableciendo que el contratista 
+debe 
+constituir 
+una 
+póliza 
+autónoma 
+de 
+responsabilidad 
+civil 
+extracontractual por el 20% del valor del contrato, con vigencia igual al 
+plazo de ejecución y tres años adicionales. 
+La póliza debe incluir las siguientes coberturas: 
+• 
+Responsabilidad patronal 
+• 
+Contratistas y subcontratistas 
+• 
+Responsabilidad cruzada 
+• 
+Gastos médicos inmediatos 
+• 
+Vehículos propios y no propios 
+• 
+Productos defectuosos. 
+Suspensiones 
+El 10 de diciembre de 2024 se suscribió acta de suspensión y/o reinicio
+----------------------------------------
+
+FUENTE 13: 2025-EE-096792-Correspondencia de salida múltiples firmantes-14147808.pdf
+CONTENIDO:
+Radicado No.
+2025-EE-096792
+2025-04-11 03:41:37 p. m.
+Página 1 de 3
+________________________________________________________________________
+Ministerio de Educación Nacional
+Dirección: Calle 43 No. 57 – 14. CAN, Bogotá D.C., Colombia
+Conmutador: (+57) 601 22 22800
+Línea Gratuita: 018000 - 910122
+GD-FT-03 V6
+Radicación relacionada: 2025-ER-0139377
+@FirmaDigitalTMSQR@
+Bogotá, D.C., 11 de abril de 2025
+Señor
+CESAR ROMERO DELGADO
+Director de Interventoría
+ARG CONSULTORES & SERVICIOS
+cromero@arg.net.co,aramirez@arg.net.co,jramirez@arg.net.co
+Asunto:
+Aprobación del séptimo informe del contrato de interventoría 001-
+2024. Proyecto Chigorodó con BPIN 20220214000080 - Radicado
+2025-ER-0139377
+Respetado señor Romero,
+En atención a su comunicado con radicado No 2025-ER-0139377 de fecha 20 de
+marzo
+de
+la
+presente
+vigencia,
+mediante
+el
+cual
+remiten
+los
+ajustes
+correspondientes a las observaciones realizadas por la supervisión mediante
+----------------------------------------
+
+FUENTE 14: 2025-EE-177371-Correspondencia de salida múltiples firmantes-14505390.pdf
+CONTENIDO:
+supervisión que ejercen estas dependencias (del MEN), encontramos que
+se da cumplimiento con los requisitos y condiciones necesarias para la
+aprobación
+del
+noveno
+(09)
+informe
+de
+interventoría
+(período
+comprendido entre el 01 y el 31 de enero del 2025), por parte de la firma
+SCAIN ADMINISTRACIÓN E INGENIERIA S.A.S. BIC.
+----------------------------------------
+
+FUENTE 15: 2025-EE-148115-Correspondencia de salida múltiples firmantes-14369870.pdf
+CONTENIDO:
+ESCOLAR
+PARA
+LAS
+INSTITUCIONES
+EDUCATIVAS
+DEL
+MUNICIPIO
+DE
+ARACATACA”, se revisó y estudió por el grupo de apoyo a la supervisión de la
+subdirección de referentes y evaluación de la calidad educativa, la oficina de
+infraestructura educativa y la oficina de tecnología y Sistemas de información, el
+informe y los documentos soporte de las actividades relacionadas para el periodo
+comprendido para diciembre 2024, sin encontrar observaciones adicionales y
+----------------------------------------
+
+FUENTE 16: CorrespondenciaSalidaMasiva_1504202544320p m_14182792.docx
+CONTENIDO:
+Este proyecto será operado a nivel nacional por AtlanttiCO EdTech, entidad con amplia experiencia en formación, tecnología educativa y cultura maker, y se implementará en establecimientos educativos oficiales de diferentes regiones del país, articulando esfuerzos con las Secretarías de Educación, universidades, docentes y comunidades educativas.
+
+Nos permitimos extenderles una cordial invitación al evento de Lanzamiento Nacional de ImpActo Maker el próximo martes 29 de abril a las 2:00 p.m en el auditorio del primer piso del Ministerio de Educación Nacional, en el cual se realizará una firma simbólica del Memorando de Entendimiento entre el Ministerio de Educación Nacional y la Fundación Estrategia País. Esta ceremonia contará con la presencia del Señor Ministro de Educación Nacional, representantes de Google.org, de Estrategia País y de AtlanttiCO EdTech.
+----------------------------------------
+
+FUENTE 17: 2025-EE-096788-Correspondencia de salida múltiples firmantes-14150341.pdf
+CONTENIDO:
+Elaboró:
+JOHANNA ELIZABETH MORENO
+CARDENAS
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+Revisó:
+JAIME ALBERTO PATIÑO AMAYA
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+LUIS MAURICIO BECERRA FARIETA
+Aprobó:
+CAMILO ERNESTO CARVAJALINO
+MARTA 
+Jefe de Oficina
+Oficina de Tecnología y Sistemas de
+Información
+Firmado digitalmente por:
+MINISTERIO DE EDUCACIÓN NACIONAL
+Para validar autenticidad de este
+documento escanee el código QR
+11/04/2025 ϯ:ϯϵ:27 p. m.
+----------------------------------------
+
+FUENTE 18: 3233b3c0-5988-4aff-8713-f7f000bd2c3e.pdf
+CONTENIDO:
+realizó la restauración utilizando el disco externo 
+provisto por el proveedor, quedando el equipo 
+completamente operativo. 
+Institución Educativa Alfredo Posada - 
+Sede Bello Horizonte 
+Los computadores fueron encontrados en óptimas 
+condiciones, sin novedades que reportar. 
+Institución Educativa Alfredo Posada - 
+Sede San Juan 
+Los equipos de cómputo se encontraban almacenados 
+debido al receso escolar y a la falta de condiciones de 
+seguridad en la sede, conforme a decisión institucional 
+para proteger los elementos. No obstante, la 
+interventoría y la rectoría confirmaron que, durante el 
+proceso de entrega, los equipos fueron verificados y 
+recibidos en correcto estado y funcionamiento. 
+Manuales de Uso Mantenimiento y 
+Garantía 
+La supervisión reportó que los manuales fueron 
+entregados sin argollado. Al respecto, la interventoría 
+aclaró que de acuerdo con las especificaciones técnicas 
+del 
+proyecto 
+no 
+establecen 
+ningún 
+tipo 
+de
+----------------------------------------
+
+FUENTE 19: 3233b3c0-5988-4aff-8713-f7f000bd2c3e.pdf
+CONTENIDO:
+INTERVENTORÍA 
+TÉCNICA, 
+ADMINISTRATIVA, 
+FINANCIERA, 
+CONTABLE, 
+SOCIAL, AMBIENTAL Y JURÍDICO PARA LOS SIGUIENTES PROYECTOS: 
+“DOTACIÓN 
+DE 
+COMPUTADORES 
+Y 
+FORMACIÓN 
+DE 
+DOCENTES 
+EN 
+HERRAMIENTAS TIC PARA LA INNOVACIÓN EDUCATIVA EN EL MUNICIPIO DE 
+PRADERA, VALLE DEL CAUCA PRADERA”. 
+INFORME DE INTERVENTORÍA FINAL 
+                             
+ 
+ 
+dotados no representen un peligro para la 
+seguridad de las personas en las sedes 
+educativas, verificando que los equipos que 
+requieran algún tipo de instalación en 
+techos 
+o 
+paredes 
+se 
+encuentren 
+debidamente instalados. En caso de que 
+existan 
+eventos 
+de 
+riesgo, 
+deberá 
+informarlo a la SUPERVISIÓN y GERENCIA 
+para 
+que 
+tomen 
+inmediatamente 
+las 
+medidas necesarias para solucionar el 
+problema. 
+Descripción del avance: La interventoría verifico 
+el cumplimiento de las cantidades entregadas en 
+las sedes beneficiadas, verificado su respectiva 
+entrega e instalación. 
+Los soportes de las verificaciones fueron remitidos
+----------------------------------------
+
+FUENTE 20: 2025-EE-075918-Correspondencia de salida múltiples firmantes-14049963.pdf
+CONTENIDO:
+@FirmaDigitalTMS@
+Folios:
+2
+Anexos:
+2
+Nombre anexos: 05. Info_Mensual_No_5_Paz_Ari_v2.pdf
+079 Respuesta observaciones informe mensual de interventoría 5.pdf
+Copia externa:
+CB
+Ingenieros
+SAS
+-
+Christian
+Camilo
+Hernandez
+-
+Gerencia
+del
+proyecto
+-
+camilo.hernandez@cbingenieros.com,miguel.salgado@cbingenieros.com
+Cenit Transporte Y Logística De Hidrocarburos S.A.S - Elkin Rodrigo Cantor Martínez - Contribuyente -
+elkin.cantor@sma.com.co
+Fiduciaria
+Popular
+SA
+-
+Maria
+Margarita
+Paternina
+-
+Profesional
+de
+Negocios
+Fiduciarios
+-
+maria.paternina@fidupopular.com.co
+LUIS MAURICIO BECERRA FARIETA
+Profesional Especializado
+Subdirección de Referentes y Evaluación
+de la Calidad Educativa
+CAMILO ERNESTO CARVAJALINO
+MARTA 
+Jefe de Oficina
+Oficina de Tecnología y Sistemas de
+Información
+Elaboró
+Revisó
+Aprobó
+Elaboró:
+JOHANNA ELIZABETH MORENO
+CARDENAS
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+Revisó:
+JAIME ALBERTO PATIÑO AMAYA
+Contratista
+Oficina de Tecnología y Sistemas de
+Información
+----------------------------------------
+
+--- FIN DEL CONTEXTO ---

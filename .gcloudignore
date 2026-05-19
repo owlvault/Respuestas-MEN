@@ -1,0 +1,8 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+faiss_db/
+datos_extraidos/
+Fuentes/
+*.env
